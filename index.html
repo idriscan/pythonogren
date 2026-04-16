@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn Python fundamentals — variables, if/elif/else, while loops, for loops, and functions — with ultra-concise code examples.">
+  <title>Python Fundamentals — Interactive Quick Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="hero-badge"><span class="dot"></span> Quick Reference</div>
+  <h1>Learn <span class="gradient-text">Python</span> Fundamentals</h1>
+  <p>Variables, conditionals, loops &amp; functions — everything you need to start coding, distilled to the essentials.</p>
+</header>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav-pills" id="nav">
+  <a class="nav-pill active" href="#variables">Variables</a>
+  <a class="nav-pill" href="#if">If / Else</a>
+  <a class="nav-pill" href="#elif">Elif</a>
+  <a class="nav-pill" href="#while">While</a>
+  <a class="nav-pill" href="#for">For</a>
+  <a class="nav-pill" href="#functions">Functions</a>
+  <a class="nav-pill" href="#operators">Operators</a>
+</nav>
+
+<!-- ═══════════ CONTENT ═══════════ -->
+<main class="content">
+
+  <!-- ── 1. VARIABLES ── -->
+  <section class="section reveal" id="variables">
+    <div class="section-header">
+      <div class="section-icon purple">📦</div>
+      <h2>Variables &amp; Data Types</h2>
+    </div>
+    <p class="section-desc">A variable is a name pointing to a value. No type declaration needed — Python figures it out.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">name</span>  <span class="op">=</span> <span class="str">"Alice"</span>      <span class="cmt"># str</span>
+<span class="var">age</span>   <span class="op">=</span> <span class="num">25</span>           <span class="cmt"># int</span>
+<span class="var">score</span> <span class="op">=</span> <span class="num">98.5</span>         <span class="cmt"># float</span>
+<span class="var">alive</span> <span class="op">=</span> <span class="kw">True</span>         <span class="cmt"># bool</span>
+
+<span class="bi">print</span>(<span class="var">name</span>, <span class="var">age</span>)     <span class="cmt"># Alice 25</span></code></pre>
+    </div>
+
+    <div class="tip"><strong>💡 Tip:</strong> Use <code>type(x)</code> to check any variable's type at runtime.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Example</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>str</code></td><td><code>"hello"</code></td><td>Text, immutable</td></tr>
+          <tr><td><code>int</code></td><td><code>42</code></td><td>Whole numbers</td></tr>
+          <tr><td><code>float</code></td><td><code>3.14</code></td><td>Decimal numbers</td></tr>
+          <tr><td><code>bool</code></td><td><code>True / False</code></td><td>Logical values</td></tr>
+          <tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>Ordered, mutable</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 2. IF / ELSE ── -->
+  <section class="section reveal" id="if">
+    <div class="section-header">
+      <div class="section-icon green">🔀</div>
+      <h2>If / Else Statements</h2>
+    </div>
+    <p class="section-desc">Run code only when a condition is true. The <code>else</code> block catches everything that didn't match.</p>
+
+    <div class="concept-card">
+      <h3>⚡ Core Rule</h3>
+      <p>Indent with 4 spaces. Python uses indentation instead of braces — the indent <em>is</em> the syntax.</p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">age</span> <span class="op">=</span> <span class="num">18</span>
+
+<span class="kw">if</span> <span class="var">age</span> <span class="op">>=</span> <span class="num">18</span>:
+    <span class="bi">print</span>(<span class="str">"You can vote."</span>)
+<span class="kw">else</span>:
+    <span class="bi">print</span>(<span class="str">"Too young."</span>)</code></pre>
+    </div>
+
+    <div class="output-box">You can vote.</div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python — nested if</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">temp</span> <span class="op">=</span> <span class="num">35</span>
+
+<span class="kw">if</span> <span class="var">temp</span> <span class="op">></span> <span class="num">30</span>:
+    <span class="bi">print</span>(<span class="str">"Hot day!"</span>)
+    <span class="kw">if</span> <span class="var">temp</span> <span class="op">></span> <span class="num">40</span>:
+        <span class="bi">print</span>(<span class="str">"Stay indoors!"</span>)</code></pre>
+    </div>
+
+    <div class="output-box">Hot day!</div>
+  </section>
+
+  <!-- ── 3. ELIF ── -->
+  <section class="section reveal" id="elif">
+    <div class="section-header">
+      <div class="section-icon cyan">🔗</div>
+      <h2>Elif — Multiple Branches</h2>
+    </div>
+    <p class="section-desc">Chain conditions with <code>elif</code>. Python tests top-to-bottom and runs the <strong>first</strong> match only.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">grade</span> <span class="op">=</span> <span class="num">85</span>
+
+<span class="kw">if</span> <span class="var">grade</span> <span class="op">>=</span> <span class="num">90</span>:
+    <span class="bi">print</span>(<span class="str">"A"</span>)
+<span class="kw">elif</span> <span class="var">grade</span> <span class="op">>=</span> <span class="num">80</span>:
+    <span class="bi">print</span>(<span class="str">"B"</span>)
+<span class="kw">elif</span> <span class="var">grade</span> <span class="op">>=</span> <span class="num">70</span>:
+    <span class="bi">print</span>(<span class="str">"C"</span>)
+<span class="kw">else</span>:
+    <span class="bi">print</span>(<span class="str">"F"</span>)</code></pre>
+    </div>
+
+    <div class="output-box">B</div>
+
+    <div class="tip"><strong>💡 Tip:</strong> You can have unlimited <code>elif</code> blocks, but only one <code>else</code> at the end.</div>
+  </section>
+
+  <!-- ── 4. WHILE LOOP ── -->
+  <section class="section reveal" id="while">
+    <div class="section-header">
+      <div class="section-icon orange">🔄</div>
+      <h2>While Loops</h2>
+    </div>
+    <p class="section-desc">Repeats a block <em>as long as</em> the condition stays true. Forget to update the condition → infinite loop.</p>
+
+    <div class="concept-card">
+      <h3>🎯 Pattern</h3>
+      <p><code>while condition:</code> → body → re-check → body → re-check → … → condition becomes False → exit.</p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python — countdown</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">count</span> <span class="op">=</span> <span class="num">5</span>
+
+<span class="kw">while</span> <span class="var">count</span> <span class="op">></span> <span class="num">0</span>:
+    <span class="bi">print</span>(<span class="var">count</span>)
+    <span class="var">count</span> <span class="op">-=</span> <span class="num">1</span>        <span class="cmt"># decrease by 1</span>
+
+<span class="bi">print</span>(<span class="str">"Go!"</span>)</code></pre>
+    </div>
+
+    <div class="output-box">5<br>4<br>3<br>2<br>1<br>Go!</div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python — break & continue</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">n</span> <span class="op">=</span> <span class="num">0</span>
+
+<span class="kw">while</span> <span class="kw">True</span>:            <span class="cmt"># runs forever…</span>
+    <span class="var">n</span> <span class="op">+=</span> <span class="num">1</span>
+    <span class="kw">if</span> <span class="var">n</span> <span class="op">==</span> <span class="num">3</span>:
+        <span class="kw">continue</span>       <span class="cmt"># skip 3</span>
+    <span class="kw">if</span> <span class="var">n</span> <span class="op">></span> <span class="num">5</span>:
+        <span class="kw">break</span>          <span class="cmt"># …until we break</span>
+    <span class="bi">print</span>(<span class="var">n</span>)</code></pre>
+    </div>
+
+    <div class="output-box">1<br>2<br>4<br>5</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Keyword</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>break</code></td><td>Exit the loop immediately</td></tr>
+          <tr><td><code>continue</code></td><td>Skip to next iteration</td></tr>
+          <tr><td><code>else</code></td><td>Runs if loop ends without <code>break</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 5. FOR LOOP ── -->
+  <section class="section reveal" id="for">
+    <div class="section-header">
+      <div class="section-icon pink">📋</div>
+      <h2>For Loops</h2>
+    </div>
+    <p class="section-desc">Iterate over any sequence — lists, strings, ranges. Preferred when you know the number of iterations.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python — range</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="bi">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+    <span class="bi">print</span>(<span class="str">f"Step </span><span class="op">{</span><span class="var">i</span><span class="op">}</span><span class="str">"</span>)</code></pre>
+    </div>
+
+    <div class="output-box">Step 1<br>Step 2<br>Step 3</div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python — iterate a list</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">fruits</span> <span class="op">=</span> [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+
+<span class="kw">for</span> <span class="var">fruit</span> <span class="kw">in</span> <span class="var">fruits</span>:
+    <span class="bi">print</span>(<span class="var">fruit</span>.<span class="fn">upper</span>())</code></pre>
+    </div>
+
+    <div class="output-box">APPLE<br>BANANA<br>CHERRY</div>
+
+    <div class="tip"><strong>💡 Tip:</strong> <code>range(start, stop, step)</code> — stop is exclusive. <code>range(5)</code> gives <code>0, 1, 2, 3, 4</code>.</div>
+  </section>
+
+  <!-- ── 6. FUNCTIONS ── -->
+  <section class="section reveal" id="functions">
+    <div class="section-header">
+      <div class="section-icon yellow">⚙️</div>
+      <h2>Functions</h2>
+    </div>
+    <p class="section-desc">Wrap reusable logic in a <code>def</code> block. Pass data in via parameters, get results back with <code>return</code>.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="kw">def</span> <span class="fn">greet</span>(<span class="var">name</span>):
+    <span class="kw">return</span> <span class="str">f"Hello, </span><span class="op">{</span><span class="var">name</span><span class="op">}</span><span class="str">!"</span>
+
+<span class="bi">print</span>(<span class="fn">greet</span>(<span class="str">"World"</span>))</code></pre>
+    </div>
+
+    <div class="output-box">Hello, World!</div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python — default args</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="kw">def</span> <span class="fn">power</span>(<span class="var">base</span>, <span class="var">exp</span><span class="op">=</span><span class="num">2</span>):
+    <span class="kw">return</span> <span class="var">base</span> <span class="op">**</span> <span class="var">exp</span>
+
+<span class="bi">print</span>(<span class="fn">power</span>(<span class="num">3</span>))       <span class="cmt"># 9  (3²)</span>
+<span class="bi">print</span>(<span class="fn">power</span>(<span class="num">2</span>, <span class="num">10</span>))   <span class="cmt"># 1024  (2¹⁰)</span></code></pre>
+    </div>
+
+    <div class="output-box">9<br>1024</div>
+  </section>
+
+  <!-- ── 7. OPERATORS ── -->
+  <section class="section reveal" id="operators">
+    <div class="section-header">
+      <div class="section-icon purple">🧮</div>
+      <h2>Comparison &amp; Logical Operators</h2>
+    </div>
+    <p class="section-desc">These return <code>True</code> or <code>False</code> — the building blocks of every <code>if</code> and <code>while</code>.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>==</code></td><td>Equal</td><td><code>5 == 5 → True</code></td></tr>
+          <tr><td><code>!=</code></td><td>Not equal</td><td><code>5 != 3 → True</code></td></tr>
+          <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>7 > 2 → True</code></td></tr>
+          <tr><td><code>&lt;</code></td><td>Less than</td><td><code>3 < 8 → True</code></td></tr>
+          <tr><td><code>&gt;=</code></td><td>Greater or equal</td><td><code>5 >= 5 → True</code></td></tr>
+          <tr><td><code>&lt;=</code></td><td>Less or equal</td><td><code>4 <= 9 → True</code></td></tr>
+          <tr><td><code>and</code></td><td>Both true</td><td><code>True and False → False</code></td></tr>
+          <tr><td><code>or</code></td><td>At least one true</td><td><code>True or False → True</code></td></tr>
+          <tr><td><code>not</code></td><td>Invert</td><td><code>not True → False</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-lang">python — combined example</span>
+        <button class="copy-btn">Copy</button>
+      </div>
+<pre><code><span class="var">x</span> <span class="op">=</span> <span class="num">15</span>
+
+<span class="kw">if</span> <span class="var">x</span> <span class="op">></span> <span class="num">10</span> <span class="kw">and</span> <span class="var">x</span> <span class="op"><</span> <span class="num">20</span>:
+    <span class="bi">print</span>(<span class="str">"In range (10–20)"</span>)
+
+<span class="var">i</span> <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> <span class="var">i</span> <span class="op"><=</span> <span class="num">3</span>:
+    <span class="bi">print</span>(<span class="str">f"</span><span class="op">{</span><span class="var">i</span><span class="op">}</span><span class="str"> × 2 = </span><span class="op">{</span><span class="var">i</span> <span class="op">*</span> <span class="num">2</span><span class="op">}</span><span class="str">"</span>)
+    <span class="var">i</span> <span class="op">+=</span> <span class="num">1</span></code></pre>
+    </div>
+
+    <div class="output-box">In range (10–20)<br>1 × 2 = 2<br>2 × 2 = 4<br>3 × 2 = 6</div>
+  </section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <p>🐍 Python Fundamentals — Built for quick learning &amp; reference</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
